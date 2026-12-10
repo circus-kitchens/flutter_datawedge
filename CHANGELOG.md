@@ -1,3 +1,8 @@
+# Unreleased
+
+- Migrate to Built-in Kotlin: the plugin no longer applies the Kotlin Gradle Plugin (KGP) ([#122](https://github.com/circus-kitchens/flutter_datawedge/issues/122))
+- Require Dart 3.12 and Flutter 3.44
+
 # 3.2.0
 
 - Update to freezed 3
