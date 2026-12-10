@@ -195,59 +195,56 @@ class FlutterDataWedge {
         .cast<String>()
         .map((event) => jsonDecode(event) as Map<String, dynamic>);
 
-    _scannerEventStream =
-        sourceStream
-            .where(
-              (event) =>
-                  DataWedgeEventType.fromMap(event) ==
-                  DataWedgeEventType.actionResult,
-            )
-            .map((event) {
-              try {
-                return ActionResult.fromJson(event);
-              } catch (e) {
-                print('Invalid `ActionResult`: $event caused by: $e');
-                return null;
-              }
-            })
-            .where((event) => event is ActionResult)
-            .cast();
+    _scannerEventStream = sourceStream
+        .where(
+          (event) =>
+              DataWedgeEventType.fromMap(event) ==
+              DataWedgeEventType.actionResult,
+        )
+        .map((event) {
+          try {
+            return ActionResult.fromJson(event);
+          } catch (e) {
+            print('Invalid `ActionResult`: $event caused by: $e');
+            return null;
+          }
+        })
+        .where((event) => event is ActionResult)
+        .cast();
 
-    _scanResultStream =
-        sourceStream
-            .where(
-              (event) =>
-                  DataWedgeEventType.fromMap(event) ==
-                  DataWedgeEventType.scanResult,
-            )
-            .map((event) {
-              try {
-                return ScanResult.fromJson(event);
-              } catch (e) {
-                print('Invalid `ScanResult`: $event caused by: $e');
-                return null;
-              }
-            })
-            .where((event) => event is ScanResult)
-            .cast();
+    _scanResultStream = sourceStream
+        .where(
+          (event) =>
+              DataWedgeEventType.fromMap(event) ==
+              DataWedgeEventType.scanResult,
+        )
+        .map((event) {
+          try {
+            return ScanResult.fromJson(event);
+          } catch (e) {
+            print('Invalid `ScanResult`: $event caused by: $e');
+            return null;
+          }
+        })
+        .where((event) => event is ScanResult)
+        .cast();
 
-    _scannerStatusStream =
-        sourceStream
-            .where(
-              (event) =>
-                  DataWedgeEventType.fromMap(event) ==
-                  DataWedgeEventType.scannerStatus,
-            )
-            .map((event) {
-              try {
-                return ScannerStatus.fromJson(event);
-              } catch (e) {
-                print('Invalid `ScannerStatus`: $event caused by: $e');
-                return null;
-              }
-            })
-            .where((event) => event is ScannerStatus)
-            .cast();
+    _scannerStatusStream = sourceStream
+        .where(
+          (event) =>
+              DataWedgeEventType.fromMap(event) ==
+              DataWedgeEventType.scannerStatus,
+        )
+        .map((event) {
+          try {
+            return ScannerStatus.fromJson(event);
+          } catch (e) {
+            print('Invalid `ScannerStatus`: $event caused by: $e');
+            return null;
+          }
+        })
+        .where((event) => event is ScannerStatus)
+        .cast();
   }
 
   Future<Result<void, FlutterDatawedgeException>> _sendDataWedgeCommand(
